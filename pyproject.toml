@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "touched"
+description = "Run only the tests your change can break. A pytest plugin."
+readme = "README.md"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [{ name = "Prosper Okah" }]
+requires-python = ">=3.12"
+dependencies = ["pytest>=8"]
+dynamic = ["version"]
+keywords = ["pytest", "testing", "test selection", "test impact analysis"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Pytest",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Testing",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://dami99-b.github.io/touched/"
+Source = "https://github.com/Dami99-b/touched"
+
+[project.entry-points.pytest11]
+touched = "touched.plugin"
+
+[tool.hatch.version]
+path = "src/touched/__init__.py"
+
+[dependency-groups]
+dev = ["mypy", "pytest-cov", "pytest-xdist", "ruff"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests"]
+
+[tool.mypy]
+strict = true
+packages = ["touched"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["B", "C4", "E", "F", "I", "PIE", "PT", "RUF", "SIM", "UP", "W"]
