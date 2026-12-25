@@ -1,0 +1,110 @@
+# Real projects that touched is checked against. "install" is what their tests need.
+
+[itsdangerous]
+url = "https://github.com/pallets/itsdangerous"
+install = ["-e", ".", "freezegun"]
+
+[click]
+url = "https://github.com/pallets/click"
+install = ["-e", "."]
+
+[flask]
+url = "https://github.com/pallets/flask"
+install = ["-e", ".", "asgiref", "python-dotenv"]
+
+[jinja]
+url = "https://github.com/pallets/jinja"
+install = ["-e", ".", "trio"]
+
+[werkzeug]
+url = "https://github.com/pallets/werkzeug"
+install = ["-e", ".", "ephemeral-port-reserve", "pytest-timeout", "cryptography", "watchdog", "cffi"]
+tests = ["tests", "--ignore=tests/test_serving.py", "--ignore=tests/live_apps"]
+
+[attrs]
+url = "https://github.com/python-attrs/attrs"
+install = ["-e", ".", "hypothesis", "cloudpickle", "pympler"]
+tests = ["tests"]
+
+[marshmallow]
+url = "https://github.com/marshmallow-code/marshmallow"
+install = ["-e", ".", "simplejson", "pytz"]
+
+[packaging]
+url = "https://github.com/pypa/packaging"
+install = ["-e", ".", "pretend", "hypothesis", "tomli_w", "coverage", "pip"]
+
+[httpx]
+url = "https://github.com/encode/httpx"
+install = ["-e", ".[brotli,cli,http2,socks,zstd]", "chardet", "trio", "trustme", "uvicorn", "cryptography"]
+
+[starlette]
+url = "https://github.com/Kludex/starlette"
+install = ["-e", ".[full]", "trio", "typing_extensions", "sse-starlette", "opentelemetry-sdk"]
+
+[more-itertools]
+url = "https://github.com/more-itertools/more-itertools"
+install = ["-e", "."]
+
+[boltons]
+url = "https://github.com/mahmoud/boltons"
+install = ["-e", "."]
+
+[sqlparse]
+url = "https://github.com/andialbrecht/sqlparse"
+install = ["-e", "."]
+
+[mistune]
+url = "https://github.com/lepture/mistune"
+install = ["-e", "."]
+
+[tinydb]
+url = "https://github.com/msiemens/tinydb"
+install = ["-e", ".", "pyyaml"]
+tests = ["-o", "addopts="]
+
+[cachetools]
+url = "https://github.com/tkem/cachetools"
+install = ["-e", "."]
+
+[pyjwt]
+url = "https://github.com/jpadilla/pyjwt"
+install = ["-e", ".[crypto]"]
+
+[tomlkit]
+url = "https://github.com/python-poetry/tomlkit"
+install = ["-e", ".", "pyyaml"]
+submodules = true
+
+[jsonschema]
+url = "https://github.com/python-jsonschema/jsonschema"
+install = ["-e", ".[format]", "virtue", "pyyaml", "pip", "jsonpath-ng"]
+
+# Web apps and command line tools
+
+[flaskr]
+url = "https://github.com/pallets/flask"
+folder = "examples/tutorial"
+install = ["-e", ".", "-e", "../.."]
+
+[httpbin]
+url = "https://github.com/psf/httpbin"
+install = ["-e", ".[mainapp]"]
+
+[datasette]
+url = "https://github.com/simonw/datasette"
+install = ["-e", ".", "--group", "dev"]
+tests = ["tests", "-m", "not serial", "--ignore=tests/test_black.py"]
+
+[cookiecutter]
+url = "https://github.com/cookiecutter/cookiecutter"
+install = ["-e", ".", "pytest-mock", "freezegun"]
+tests = ["-o", "addopts="]
+
+[django-rest-framework]
+url = "https://github.com/encode/django-rest-framework"
+install = ["-e", ".", "--group", "test", "django>=6.0,<6.1"]
+
+[rich]
+url = "https://github.com/Textualize/rich"
+install = ["-e", ".", "attrs"]
