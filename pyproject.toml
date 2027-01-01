@@ -22,7 +22,6 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://dami99-b.github.io/touched/"
 Source = "https://github.com/Dami99-b/touched"
 
 [project.entry-points.pytest11]

@@ -6,8 +6,6 @@ Run only the tests your change can break.
 
 touched is a [pytest](https://pytest.org) plugin. It remembers what every test used. After an edit, it works out which tests that edit can reach and skips the rest.
 
-**Try it on the source code of Flask: https://dami99-b.github.io/touched/**
-
 ```console
 $ pip install git+https://github.com/Dami99-b/touched
 
@@ -51,6 +49,20 @@ Comments, docstrings and formatting do not count. These things do:
 - A library that keeps the *result* of one of your functions for later tests.
 
 Run the whole suite in CI before you merge, as you would with any tool of this kind. Locally, touched tells you about the break in seconds.
+
+## How it was checked
+
+[`proof/plant.py`](proof/plant.py) plants one small bug at a time in a real project, such as a flipped comparison or a changed constant. It asks touched which tests to run, then runs all of them to see which ones really break.
+
+100 bugs were planted in Flask, which has 494 tests. With 4 of them the tests hang. Of the other 96, 56 break at least one test, and touched had picked every test that breaks. For the median bug it ran 4% of the tests. pytest-testmon got the same bugs. It ran 17% of the tests and missed one that breaks. [All 100 bugs and answers](proof/results/bugs/flask.jsonl) are in the repository.
+
+```console
+$ python proof/setup.py flask        # needs git and uv
+$ python proof/plant.py flask --bugs 50 --testmon
+$ python proof/report.py
+```
+
+CI plants 40 other bugs after every push.
 
 ## Using it in CI
 

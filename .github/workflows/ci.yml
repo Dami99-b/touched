@@ -56,5 +56,5 @@ jobs:
           bugs = [json.loads(line) for line in open("results/flask.jsonl")]
           missed = [bug for bug in bugs if bug.get("touched_missed")]
           print(len(bugs), "bugs planted,", sum(bool(bug.get("broken")) for bug in bugs), "break a test,", len(missed), "missed")
-          raise SystemExit(missed and json.dumps(missed, indent=1))
+          raise SystemExit(json.dumps(missed, indent=1) if missed else 0)
           PY
